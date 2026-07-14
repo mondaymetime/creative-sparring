@@ -86,7 +86,7 @@ Through repeated real sessions, a counterintuitive failure mode emerged: **detai
 
 The fix, baked into Phase 3:
 
-- **Experience dense, structure sparse.** The prompt spends its detail budget on how the single core interaction feels, and explicitly starves everything else ("everything outside this interaction may be fake").
+- **Experience dense, structure sparse.** The prompt spends its detail budget on how the core flow feels — the shortest path from entry, through the core interaction, to a visible outcome — and explicitly starves everything else ("everything outside this flow may be fake"). Fake means non-functional, not unstyled: every screen the test touches must still look like a finished, populated product, or test users react to the jank instead of the idea.
 - **A named interaction pattern**, decided during sparring with human judgment — "bottom-sheet triage, Things-style", "inline edit, Linear-style" — never left for the build model to improvise. If no one can name a fitting pattern, that's treated as a usability-risk signal and the session returns to the attack phase.
 - **A tool fork.** Self-contained single prompts for Claude artifacts / v0 / Lovable / Bolt (those sessions have no other context — the prompt is the whole world). For Cursor, the skill emits a `DESIGN.md` the session re-reads, because inline instructions decay as a Cursor session grows.
 
