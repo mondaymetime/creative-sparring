@@ -75,7 +75,8 @@ Kill criterion: <the result that means stop>
 Minimum artifact: <the smallest thing that tests the assumption — may be a landing page,
   a fake-door, a concierge test, or a coded prototype. Default to the cheapest; code is
   not automatically the answer.>
-Interaction pattern: <a NAMED reference pattern for the single core interaction —
+Interaction pattern: <a NAMED reference pattern for the core interaction —
+  the pivotal moment within the core flow —
   e.g., "bottom-sheet triage, Things-style", "inline edit, Linear-style",
   "command palette, Raycast-style", "swipe-to-decide, Tinder-style". This decision
   is made HERE, during sparring, with the user's judgment — never left for the
@@ -95,16 +96,25 @@ PRD sections NOT covered by this brief: <list what a future PRD must still
    **Core principle: experience dense, structure sparse.** Detailed structural
    specs (full data models, enumerated pages, compliance rules) crowd out the
    build model's design prior and produce generic CRUD-shaped UI. The prompt
-   must spend its detail budget on how the core interaction feels, and starve
+   must spend its detail budget on how the core flow feels, and starve
    everything else.
 
    **Prompt content, in this order:**
 
-   1. **Job + core interaction first.** One sentence: what the app is for
-      (copied from the brief's Idea line). Immediately after: the SINGLE
-      interaction that must work well enough to test the hypothesis. Then,
-      up front and only once: "Everything outside this interaction may be
-      fake — hardcoded, non-functional, or visually stubbed."
+   1. **Job + core flow first.** One sentence: what the app is for
+      (copied from the brief's Idea line). Immediately after: the ONE
+      core flow that must work well enough to test the hypothesis — the
+      shortest path from entry, through the core interaction, to a
+      visible outcome the user can react to. Typically 2–4 steps. One
+      flow, not several; a second flow is the demo trap. Then,
+      up front and only once: "Everything outside this flow may be
+      fake — hardcoded, non-functional, or visually stubbed. Fake means
+      non-functional, not unstyled: every screen the test script touches
+      must look like a finished, populated product surface (real seed
+      data, full styling, matching the design direction below) even where
+      buttons do nothing and routes lead nowhere. A blank or placeholder
+      screen breaks the test as badly as a broken interaction — the user
+      must believe this is a real product to react to it honestly."
    2. **Interaction pattern**, copied verbatim from the brief. Instruct the
       build to follow that named pattern's conventions.
    3. **Design direction block** — inline, self-contained, ~10 lines. The
@@ -117,13 +127,14 @@ PRD sections NOT covered by this brief: <list what a future PRD must still
       - Type/spacing/color stance: one line each or combined.
       - Quality floor, pasted verbatim and never expanded beyond these
         four lines (behavioral baseline for modern-feeling UI; scoped to
-        the core interaction — faked areas are exempt):
+        the core flow — faked areas are exempt):
 
         ```
-        QUALITY FLOOR (core interaction only):
+        QUALITY FLOOR (core flow only):
         - Every action gives immediate visible feedback; transitions 150–200ms.
         - The core interaction has hover/focus/pressed states and a designed
-          empty state. No other screen needs state coverage.
+          empty state. Other steps in the flow need only default states;
+          screens outside the flow need none.
         - Build for ONE device/viewport: <the device the test runs on>.
           No responsive work.
         - Legibility floor: no text under 14px, no tap targets under 44px.
@@ -141,10 +152,10 @@ PRD sections NOT covered by this brief: <list what a future PRD must still
           no more than one accent color, no centered-text page layouts for
           app UI.
         ```
-   4. **Data, minimal.** Only the entities and fields the core interaction
+   4. **Data, minimal.** Only the entities and fields the core flow
       touches. Everything else is hardcoded seed data — realistic, in the
       user's language and domain, never lorem ipsum.
-   5. **Screens, minimal.** Only the 1–2 screens the test script walks
+   5. **Screens, minimal.** Only the 2–3 screens the core flow walks
       through. Do not enumerate a full page map; a page map invites the
       model to build everything shallowly.
    6. **Stack** (the user's stated stack if known; otherwise default to
@@ -174,5 +185,7 @@ PRD sections NOT covered by this brief: <list what a future PRD must still
 - Softening Phase 2 with reassurance → violation. The user asked to be attacked; honor it.
 - A build prompt that references context the build tool doesn't have — skills, prior sessions, external files not emitted alongside it → violation; inline it or emit it.
 - A build prompt whose structural spec (data model, page list) is longer than its experience spec (interaction + design direction) → violation; invert the ratio.
-- A quality floor that has grown beyond its four fixed lines, or that covers screens outside the core interaction → violation; the floor is a constant, not a spec.
+- A quality floor that has grown beyond its four fixed lines, or that covers screens outside the core flow → violation; the floor is a constant, not a spec.
+- A build prompt whose "fake" instruction produces blank, unstyled, or placeholder screens outside the core flow → violation; fake means non-functional, not undesigned — every screen the test touches must be fully styled and populated.
+- A build prompt containing more than one flow → violation; a second flow is a demo, not a test. Scope back to the single flow that exercises the riskiest assumption.
 - A prototype brief with an empty or improvised-later Interaction pattern line → violation; the pattern is a sparring-session decision.
