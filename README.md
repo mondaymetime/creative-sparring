@@ -1,6 +1,6 @@
 # Creative Sparring
 
-An adversarial ideation skill for Claude. It refuses to praise your idea, forces you to frame the problem first, generates 15–25 ideas across deliberately uncomfortable lenses, attacks the ones you pick, and ends with a one-page prototype brief designed to **falsify your riskiest assumption** — not demo your idea.
+An adversarial ideation skill for Claude, Cursor, and Codex. It refuses to praise your idea, forces you to frame the problem first, generates 15–25 ideas across deliberately uncomfortable lenses, attacks the ones you pick, and ends with a one-page prototype brief designed to **falsify your riskiest assumption** — not demo your idea.
 
 Works in any language. The skill responds in whatever language you use; frameworks, brief labels, and build prompts stay in English so they hand off cleanly to build tools.
 
